@@ -19,6 +19,8 @@ st.subheader("Shipment & Billing Reconciliation Dashboard")
 # Load data
 exceptions = pd.read_csv(DATA_DIR / "exceptions.csv")
 orders = pd.read_csv(DATA_DIR / "erp_orders.csv")
+tracking = pd.read_csv(DATA_DIR / "tracking_events.csv")
+invoices = pd.read_csv(DATA_DIR / "invoices.csv")
 quarantine_path = DATA_DIR / "quarantine" / "quarantined_records.csv"
 
 if quarantine_path.exists():
@@ -120,6 +122,8 @@ st.subheader("Exception Records")
 st.dataframe(filtered, use_container_width=True)
 
 # Individual exception details
+
+# Individual exception details
 st.subheader("Investigate an Exception")
 
 if not filtered.empty:
@@ -133,15 +137,42 @@ if not filtered.empty:
     )
 
     selected = filtered.loc[selected_index]
+    order_id = selected["order_id"]
 
-    st.write("**Order ID:**", selected["order_id"])
-    st.write("**Carrier:**", selected["carrier"])
     st.write("**Exception:**", selected["exception_type"])
     st.write("**Financial Impact:**", f"${selected['financial_impact']:,.2f}")
     st.write("**Description:**", selected["description"])
 
+    erp_record = orders[orders["order_id"] == order_id]
+    tracking_records = tracking[tracking["order_id"] == order_id]
+    invoice_records = invoices[invoices["order_id"] == order_id]
+
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+        st.markdown("### ERP Order")
+        if not erp_record.empty:
+            st.dataframe(erp_record, use_container_width=True)
+        else:
+            st.warning("No matching ERP order.")
+
+    with col2:
+        st.markdown("### Tracking Events")
+        if not tracking_records.empty:
+            st.dataframe(tracking_records, use_container_width=True)
+        else:
+            st.warning("No tracking records.")
+
+    with col3:
+        st.markdown("### Invoice Records")
+        if not invoice_records.empty:
+            st.dataframe(invoice_records, use_container_width=True)
+        else:
+            st.warning("No matching invoice.")
+
 else:
     st.info("No exceptions match the selected filters.")
+
 
 # Quarantine section
 st.divider()
