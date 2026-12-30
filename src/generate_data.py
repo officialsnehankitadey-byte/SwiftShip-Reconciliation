@@ -115,31 +115,74 @@ def generate_invoices(orders):
 
     return invoices
 
+def introduce_data_faults(orders, tracking_events, invoices):
+
+    dirty_orders = [order.copy() for order in orders]
+    dirty_tracking = [event.copy() for event in tracking_events]
+    dirty_invoices = [invoice.copy() for invoice in invoices]
+
+    # Fault 1: Duplicate tracking event
+    duplicate_event = dirty_tracking[0].copy()
+    dirty_tracking.append(duplicate_event)
+
+    # Fault 2: Out-of-order tracking timestamps
+    dirty_tracking[0]["event_timestamp"] = "2026-12-22 10:00:00"
+    dirty_tracking[1]["event_timestamp"] = "2026-12-20 10:00:00"
+
+    # Fault 3: Mixed date formats
+    dirty_orders[0]["order_date"] = "30/12/2026"
+    dirty_orders[1]["order_date"] = "Dec 29, 2026"
+
+    # Fault 4: Mixed currency formats
+    dirty_invoices[0]["invoiced_amount"] = (
+        f"INR {dirty_invoices[0]['invoiced_amount']}"
+    )
+    dirty_invoices[1]["invoiced_amount"] = (
+        f"₹{dirty_invoices[1]['invoiced_amount']}"
+    )
+
+    # Fault 5: Orphan tracking record
+    orphan_event = dirty_tracking[2].copy()
+    orphan_event["event_id"] = "EVT_ORPHAN001"
+    orphan_event["order_id"] = "ORD999"
+    dirty_tracking.append(orphan_event)
+
+    # Fault 6: Orphan invoice
+    orphan_invoice = dirty_invoices[2].copy()
+    orphan_invoice["invoice_id"] = "INV_ORPHAN001"
+    orphan_invoice["order_id"] = "ORD999"
+    dirty_invoices.append(orphan_invoice)
+
+    return dirty_orders, dirty_tracking, dirty_invoices
+
 def main():
 
-    # Generate ERP orders
     orders = generate_erp_orders()
-
-    orders_df = pd.DataFrame(orders)
-    orders_df.to_csv(DATA_DIR / "erp_orders.csv", index=False)
-
-    # Generate carrier tracking events
     tracking_events = generate_tracking_events(orders)
-
-    tracking_df = pd.DataFrame(tracking_events)
-    tracking_df.to_csv(DATA_DIR / "tracking_events.csv", index=False)
-
-    # Generate invoices
     invoices = generate_invoices(orders)
 
-    invoices_df = pd.DataFrame(invoices)
-    invoices_df.to_csv(DATA_DIR / "invoices.csv", index=False)
+    # Introduce intentional data faults
+    dirty_orders, dirty_tracking, dirty_invoices = (
+        introduce_data_faults(orders, tracking_events, invoices)
+    )
 
-    print("ERP orders:", len(orders_df))
-    print("Tracking events:", len(tracking_df))
-    print("Invoices:", len(invoices_df))
+    # Save raw input datasets
+    pd.DataFrame(dirty_orders).to_csv(
+        DATA_DIR / "erp_orders.csv", index=False
+    )
 
-    print("All datasets generated successfully!")
+    pd.DataFrame(dirty_tracking).to_csv(
+        DATA_DIR / "tracking_events.csv", index=False
+    )
+
+    pd.DataFrame(dirty_invoices).to_csv(
+        DATA_DIR / "invoices.csv", index=False
+    )
+
+    print("ERP orders:", len(dirty_orders))
+    print("Tracking events:", len(dirty_tracking))
+    print("Invoices:", len(dirty_invoices))
+    print("Messy datasets generated successfully!")
 
 
 if __name__ == "__main__":
