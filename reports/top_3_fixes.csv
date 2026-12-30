@@ -1,0 +1,4 @@
+exception_type,order_id,carrier,customer_tier,financial_impact,description,invoice_id
+Orphan / Conflict,ORD999,BlueDart,Unknown,138.39,Invoice INV_ORPHAN001 has no matching ERP order,INV_ORPHAN001
+SLA Breach,ORD001,BlueDart,Enterprise,100.0,Shipment delivered after promised date,
+SLA Breach,ORD004,BlueDart,Enterprise,100.0,Shipment overdue and not delivered,

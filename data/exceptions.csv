@@ -1,0 +1,75 @@
+exception_type,order_id,carrier,customer_tier,financial_impact,description,invoice_id
+SLA Breach,ORD001,BlueDart,Enterprise,100.0,Shipment delivered after promised date,
+SLA Breach,ORD003,BlueDart,Enterprise,100.0,Shipment overdue and not delivered,
+SLA Breach,ORD004,BlueDart,Enterprise,100.0,Shipment overdue and not delivered,
+SLA Breach,ORD005,DHL,Enterprise,100.0,Shipment delivered after promised date,
+SLA Breach,ORD007,BlueDart,Standard,50.0,Shipment overdue and not delivered,
+SLA Breach,ORD008,FedEx,Enterprise,100.0,Shipment overdue and not delivered,
+SLA Breach,ORD009,DHL,Standard,50.0,Shipment delivered after promised date,
+SLA Breach,ORD011,BlueDart,Enterprise,100.0,Shipment overdue and not delivered,
+SLA Breach,ORD012,FedEx,Standard,50.0,Shipment overdue and not delivered,
+SLA Breach,ORD013,BlueDart,Enterprise,100.0,Shipment delivered after promised date,
+SLA Breach,ORD015,FedEx,Standard,50.0,Shipment overdue and not delivered,
+SLA Breach,ORD016,DHL,Enterprise,100.0,Shipment overdue and not delivered,
+SLA Breach,ORD017,FedEx,Standard,50.0,Shipment delivered after promised date,
+SLA Breach,ORD019,DHL,Standard,50.0,Shipment overdue and not delivered,
+SLA Breach,ORD020,BlueDart,Enterprise,100.0,Shipment overdue and not delivered,
+SLA Breach,ORD021,FedEx,Enterprise,100.0,Shipment delivered after promised date,
+SLA Breach,ORD023,BlueDart,Enterprise,100.0,Shipment overdue and not delivered,
+SLA Breach,ORD024,BlueDart,Enterprise,100.0,Shipment overdue and not delivered,
+SLA Breach,ORD025,BlueDart,Enterprise,100.0,Shipment delivered after promised date,
+SLA Breach,ORD027,BlueDart,Enterprise,100.0,Shipment overdue and not delivered,
+SLA Breach,ORD028,DHL,Enterprise,100.0,Shipment overdue and not delivered,
+SLA Breach,ORD029,BlueDart,Enterprise,100.0,Shipment delivered after promised date,
+SLA Breach,ORD031,DHL,Enterprise,100.0,Shipment overdue and not delivered,
+SLA Breach,ORD032,BlueDart,Enterprise,100.0,Shipment overdue and not delivered,
+SLA Breach,ORD033,FedEx,Enterprise,100.0,Shipment delivered after promised date,
+SLA Breach,ORD035,DHL,Enterprise,100.0,Shipment overdue and not delivered,
+SLA Breach,ORD036,FedEx,Standard,50.0,Shipment overdue and not delivered,
+SLA Breach,ORD037,BlueDart,Enterprise,100.0,Shipment delivered after promised date,
+SLA Breach,ORD039,FedEx,Enterprise,100.0,Shipment overdue and not delivered,
+SLA Breach,ORD040,BlueDart,Standard,50.0,Shipment overdue and not delivered,
+SLA Breach,ORD041,FedEx,Enterprise,100.0,Shipment delivered after promised date,
+SLA Breach,ORD043,FedEx,Enterprise,100.0,Shipment overdue and not delivered,
+SLA Breach,ORD044,BlueDart,Standard,50.0,Shipment overdue and not delivered,
+SLA Breach,ORD045,FedEx,Enterprise,100.0,Shipment delivered after promised date,
+SLA Breach,ORD047,FedEx,Standard,50.0,Shipment overdue and not delivered,
+SLA Breach,ORD048,FedEx,Enterprise,100.0,Shipment overdue and not delivered,
+SLA Breach,ORD049,DHL,Enterprise,100.0,Shipment delivered after promised date,
+SLA Breach,ORD051,DHL,Standard,50.0,Shipment overdue and not delivered,
+SLA Breach,ORD052,BlueDart,Standard,50.0,Shipment overdue and not delivered,
+SLA Breach,ORD053,DHL,Standard,50.0,Shipment delivered after promised date,
+SLA Breach,ORD055,FedEx,Enterprise,100.0,Shipment overdue and not delivered,
+SLA Breach,ORD056,BlueDart,Enterprise,100.0,Shipment overdue and not delivered,
+SLA Breach,ORD057,BlueDart,Standard,50.0,Shipment delivered after promised date,
+SLA Breach,ORD059,BlueDart,Enterprise,100.0,Shipment overdue and not delivered,
+SLA Breach,ORD060,FedEx,Enterprise,100.0,Shipment overdue and not delivered,
+Billing Overcharge,ORD005,DHL,Enterprise,75.0,Carrier charged $176.59 against contracted rate $101.59,INV005
+Billing Overcharge,ORD010,BlueDart,Enterprise,75.0,Carrier charged $165.49 against contracted rate $90.49,INV010
+Billing Overcharge,ORD015,FedEx,Standard,75.0,Carrier charged $138.64 against contracted rate $63.64,INV015
+Billing Overcharge,ORD020,BlueDart,Enterprise,75.0,Carrier charged $201.15 against contracted rate $126.15,INV020
+Billing Overcharge,ORD025,BlueDart,Enterprise,75.0,Carrier charged $225.75 against contracted rate $150.75,INV025
+Billing Overcharge,ORD030,DHL,Enterprise,75.0,Carrier charged $186.67 against contracted rate $111.67,INV030
+Billing Overcharge,ORD035,DHL,Enterprise,75.0,Carrier charged $164.78 against contracted rate $89.78,INV035
+Billing Overcharge,ORD040,BlueDart,Standard,75.0,Carrier charged $155.64 against contracted rate $80.64,INV040
+Billing Overcharge,ORD045,FedEx,Enterprise,75.0,Carrier charged $148.32 against contracted rate $73.32,INV045
+Billing Overcharge,ORD050,FedEx,Enterprise,75.0,Carrier charged $259.85 against contracted rate $184.85,INV050
+Billing Overcharge,ORD055,FedEx,Enterprise,75.0,Carrier charged $255.70 against contracted rate $180.70,INV055
+Billing Overcharge,ORD060,FedEx,Enterprise,75.0,Carrier charged $231.32 against contracted rate $156.32,INV060
+Stalled Shipment,ORD003,BlueDart,Enterprise,0.0,No tracking update for 144.0 hours,
+Stalled Shipment,ORD007,BlueDart,Standard,0.0,No tracking update for 144.0 hours,
+Stalled Shipment,ORD019,DHL,Standard,0.0,No tracking update for 144.0 hours,
+Stalled Shipment,ORD043,FedEx,Enterprise,0.0,No tracking update for 144.0 hours,
+Stalled Shipment,ORD047,FedEx,Standard,0.0,No tracking update for 144.0 hours,
+Stalled Shipment,ORD051,DHL,Standard,0.0,No tracking update for 144.0 hours,
+Stalled Shipment,ORD023,BlueDart,Enterprise,0.0,No tracking update for 144.0 hours,
+Stalled Shipment,ORD027,BlueDart,Enterprise,0.0,No tracking update for 144.0 hours,
+Stalled Shipment,ORD059,BlueDart,Enterprise,0.0,No tracking update for 144.0 hours,
+Stalled Shipment,ORD035,DHL,Enterprise,0.0,No tracking update for 144.0 hours,
+Stalled Shipment,ORD011,BlueDart,Enterprise,0.0,No tracking update for 144.0 hours,
+Stalled Shipment,ORD015,FedEx,Standard,0.0,No tracking update for 144.0 hours,
+Stalled Shipment,ORD039,FedEx,Enterprise,0.0,No tracking update for 144.0 hours,
+Stalled Shipment,ORD055,FedEx,Enterprise,0.0,No tracking update for 144.0 hours,
+Stalled Shipment,ORD031,DHL,Enterprise,0.0,No tracking update for 144.0 hours,
+Orphan / Conflict,ORD999,BlueDart,Unknown,0.0,Tracking event EVT_ORPHAN001 has no matching ERP order,
+Orphan / Conflict,ORD999,BlueDart,Unknown,138.39,Invoice INV_ORPHAN001 has no matching ERP order,INV_ORPHAN001

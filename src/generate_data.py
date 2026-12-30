@@ -1,6 +1,5 @@
 import pandas as pd
 import random
-import json
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -42,7 +41,7 @@ def generate_erp_orders():
             ).strftime("%Y-%m-%d"),
 
             "promised_delivery_date": (
-                datetime(2026, 12, 30) + timedelta(days=random.randint(1, 5))
+                datetime(2026, 12, 30) - timedelta(days=random.randint(1, 8))
             ).strftime("%Y-%m-%d"),
 
             "order_value": round(random.uniform(200, 2000), 2),
@@ -58,30 +57,80 @@ def generate_erp_orders():
 
 
 def generate_tracking_events(orders):
-
     tracking_events = []
 
-    statuses = [
-        "Picked Up",
-        "In Transit",
-        "Out for Delivery",
-        "Delivered"
-    ]
+    for index, order in enumerate(orders, start=1):
 
-    for order in orders:
+        promised_date = datetime.strptime(
+            order["promised_delivery_date"], "%Y-%m-%d"
+        )
 
-        # Generate 3 tracking events for each order
-        for i in range(3):
+        # Different shipment scenarios for testing
+        if index % 4 == 1:
+            # Delivered late
+            dates = [
+                promised_date - timedelta(days=3),
+                promised_date - timedelta(days=2),
+                promised_date - timedelta(days=1),
+                promised_date + timedelta(days=2)
+            ]
+            final_status = "Delivered"
 
+        elif index % 4 == 2:
+            # Delivered on time
+            dates = [
+                promised_date - timedelta(days=4),
+                promised_date - timedelta(days=3),
+                promised_date - timedelta(days=2),
+                promised_date - timedelta(days=1)
+            ]
+            final_status = "Delivered"
+
+        elif index % 4 == 3:
+            # Stalled in transit
+            dates = [
+                datetime(2026, 12, 20),
+                datetime(2026, 12, 22),
+                datetime(2026, 12, 24)
+            ]
+            final_status = "In Transit"
+
+        else:
+            # Recent activity, still in transit
+            dates = [
+                datetime(2026, 12, 27),
+                datetime(2026, 12, 28),
+                datetime(2026, 12, 29),
+                datetime(2026, 12, 30)
+            ]
+            final_status = "In Transit"
+
+        statuses = ["Picked Up", "In Transit", "Out for Delivery"]
+
+        if final_status == "Delivered":
+            statuses = [
+                "Picked Up",
+                "In Transit",
+                "Out for Delivery",
+                "Delivered"
+            ]
+        else:
+            statuses = [
+            "Picked Up",
+            "In Transit",
+            "In Transit",
+            "In Transit"
+        ][:len(dates)]
+
+        for i, event_date in enumerate(dates):
             event = {
                 "event_id": f"EVT{order['order_id'][-3:]}{i+1}",
                 "order_id": order["order_id"],
                 "carrier": order["carrier"],
                 "status": statuses[i],
-                "event_timestamp": (
-                    datetime(2026, 12, 20)
-                    + timedelta(days=i)
-                ).strftime("%Y-%m-%d %H:%M:%S")
+                "event_timestamp": event_date.strftime(
+                    "%Y-%m-%d %H:%M:%S"
+                )
             }
 
             tracking_events.append(event)
