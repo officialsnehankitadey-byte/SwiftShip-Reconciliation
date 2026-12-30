@@ -20,6 +20,10 @@ st.subheader("Shipment & Billing Reconciliation Dashboard")
 exceptions = pd.read_csv(DATA_DIR / "exceptions.csv")
 orders = pd.read_csv(DATA_DIR / "erp_orders.csv")
 tracking = pd.read_csv(DATA_DIR / "tracking_events.csv")
+tracking = tracking.drop_duplicates(
+    subset=["event_id"],
+    keep="first"
+)
 invoices = pd.read_csv(DATA_DIR / "invoices.csv")
 quarantine_path = DATA_DIR / "quarantine" / "quarantined_records.csv"
 
