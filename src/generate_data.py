@@ -46,11 +46,14 @@ def generate_erp_orders():
 
             "order_value": round(random.uniform(200, 2000), 2),
 
-            "contracted_shipping_rate": round(random.uniform(50, 200), 2)
+            "contracted_shipping_rate": round(random.uniform(50, 200), 2),
+            "order_status": "Active"
         }
 
         orders.append(order)
 
+    # Introduce one cancelled order for billing verification
+    orders[-1]["order_status"] = "Cancelled"
     return orders
 
 
@@ -60,6 +63,9 @@ def generate_tracking_events(orders):
     tracking_events = []
 
     for index, order in enumerate(orders, start=1):
+        # Cancelled shipments should not have normal tracking events
+        if order["order_status"] == "Cancelled":
+            continue
 
         promised_date = datetime.strptime(
             order["promised_delivery_date"], "%Y-%m-%d"
@@ -201,6 +207,29 @@ def introduce_data_faults(orders, tracking_events, invoices):
     orphan_invoice["invoice_id"] = "INV_ORPHAN001"
     orphan_invoice["order_id"] = "ORD999"
     dirty_invoices.append(orphan_invoice)
+
+    # Fault 7: Contradictory tracking status
+    delivered_event = next(
+        event for event in dirty_tracking
+        if event["order_id"] == "ORD002"
+        and event["status"] == "Delivered"
+    )
+
+    conflict_time = (
+        datetime.strptime(
+            delivered_event["event_timestamp"],
+            "%Y-%m-%d %H:%M:%S"
+        ) + timedelta(hours=1)
+    )
+
+    conflicting_event = delivered_event.copy()
+    conflicting_event["event_id"] = "EVT_CONFLICT001"
+    conflicting_event["status"] = "In Transit"
+    conflicting_event["event_timestamp"] = (
+        conflict_time.strftime("%Y-%m-%d %H:%M:%S")
+    )
+
+    dirty_tracking.append(conflicting_event)
 
     return dirty_orders, dirty_tracking, dirty_invoices
 
