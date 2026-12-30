@@ -30,30 +30,33 @@ BlueDart currently has the highest identified financial exposure.
 
 ## 3. Root Cause Diagnosis
 
-### Finding 1: SLA delivery failures
+### 1. BlueDart — ORD004: Overdue shipment
+ERP records show that ORD004, an Enterprise shipment handled by BlueDart, had a promised delivery date of 24 December 2026. Its latest tracking event (EVT0044) was recorded on 30 December 2026 at 00:00 with the status "In Transit". No Delivered event was found in the supplied tracking records.
 
-SLA breaches account for $3,800 in identified exposure across 45 exceptions.
+This indicates that the shipment remained overdue without confirmed delivery. Under the illustrative Enterprise SLA penalty assumption of $100, this represents $100 in potential SLA exposure.
+Invoice INV004 also confirms that the invoiced amount ($82.30) matches the contracted amount ($82.30), so no billing overcharge was identified for this order.
 
-Examples:
-- ORD004 — BlueDart: Overdue and not delivered; $100.
-- ORD005 — DHL: Delivered after promised date; $100.
-- ORD008 — FedEx: Overdue and not delivered; $100.
+### 2. DHL — ORD005: Late delivery and billing overcharge
+ORD005, an Enterprise shipment handled by DHL, had a promised delivery date of 28 December 2026. Tracking event EVT0054 confirms delivery on 30 December 2026 at 00:00, two calendar days late.
 
-Recommended action: Review carrier performance, delivery commitments and escalation procedures, with separate monitoring for Enterprise and Standard customers.
+The invoice INV005 also shows a billing discrepancy:
+- Contracted amount: $101.59
+- Invoiced amount: $176.59
+- Difference: $75.00
 
-### Finding 2: Billing discrepancies
+This indicates both a delivery SLA breach and a potential billing overcharge. The combined identified exposure for this shipment is $175.00 under the illustrative SLA penalty assumption.
 
-Twelve billing overcharges account for $900 in identified exposure.
+### 3. FedEx — ORD008: Overdue shipment
+ORD008, an Enterprise shipment handled by FedEx, had a promised delivery date of 26 December 2026. Its latest tracking event (EVT0084) was recorded on 30 December 2026 at 00:00 with the status "In Transit". No Delivered event was found in the supplied tracking records.
 
-Recommended action: Automate invoice validation against contracted shipping rates before payment approval.
+This indicates an overdue shipment without confirmed delivery. Under the illustrative Enterprise SLA penalty assumption of $100, this represents $100 in potential SLA exposure.
+Invoice INV008 confirms that the invoiced amount ($107.02) matches the contracted amount ($107.02), so no billing overcharge was identified for this order.
 
-### Finding 3: Unmatched records
+### Additional finding — Unmatched invoice
+Invoice INV_ORPHAN001 from BlueDart references ORD999, which does not exist in the ERP orders dataset. The invoice amount is $138.39. A tracking event (EVT_ORPHAN001) also references ORD999.
 
-Two orphan/conflict exceptions account for $138.39 in identified exposure.
+This is an orphan-record issue requiring carrier verification. The $138.39 is treated as unmatched invoice exposure, not a confirmed financial loss.
 
-The unmatched invoice INV_ORPHAN001 references ORD999, which does not exist in the ERP order dataset.
-
-Recommended action: Introduce mandatory order-ID validation and quarantine unmatched records for investigation.
 
 ## 4. Monthly Savings Opportunity
 
