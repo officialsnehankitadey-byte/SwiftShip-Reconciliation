@@ -165,7 +165,10 @@ if not filtered.empty:
         if not tracking_records.empty:
             st.dataframe(tracking_records, use_container_width=True)
         else:
-            st.warning("No tracking records.")
+            st.warning(
+                "No tracking events found for this order. "
+                "The shipment may have been cancelled before carrier pickup."
+            )
 
     with col3:
         st.markdown("### Invoice Records")

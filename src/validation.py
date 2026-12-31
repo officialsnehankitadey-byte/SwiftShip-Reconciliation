@@ -1,4 +1,9 @@
 import pandas as pd
+from pathlib import Path
+
+PROJECT_DIR = Path(__file__).resolve().parent.parent
+QUARANTINE_DIR = PROJECT_DIR / "data" / "quarantine"
+QUARANTINE_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def normalize_dates(df, columns):
@@ -63,9 +68,11 @@ def validate_data(orders, tracking, invoices):
 
     # Step 3: Check invalid order records
     invalid_orders = orders[
-        orders["order_date"].isna()
-        | orders["promised_delivery_date"].isna()
-        | orders["contracted_shipping_rate"].isna()
+    orders["order_id"].isna()
+        |orders["order_date"].isna()
+        |orders["promised_delivery_date"].isna()
+        |orders["order_value"].isna()
+        |orders["contracted_shipping_rate"].isna()
     ].copy()
 
     for _, row in invalid_orders.iterrows():
@@ -111,7 +118,9 @@ def validate_data(orders, tracking, invoices):
 
     # Step 6: Check invalid invoices
     invalid_invoices = invoices[
-        invoices["invoice_date"].isna()
+    invoices["invoice_id"].isna()
+        | invoices["order_id"].isna()
+        | invoices["invoice_date"].isna()
         | invoices["invoiced_amount"].isna()
         | invoices["contracted_amount"].isna()
     ].copy()
@@ -120,16 +129,19 @@ def validate_data(orders, tracking, invoices):
         quarantine.append({
             "source": "Invoices",
             "record_id": row["invoice_id"],
-            "reason": "Invalid date or unreadable invoice amount"
+            "reason": "Missing invoice/order ID or invalid date or invoice amount"
         })
 
     invoices = invoices.drop(invalid_invoices.index)
 
     # Step 7: Save quarantine records
-    quarantine_df = pd.DataFrame(quarantine)
+    quarantine_df = pd.DataFrame(
+        quarantine,
+        columns=["source", "record_id", "reason"]
+    )
 
     quarantine_df.to_csv(
-        "data/quarantine/quarantined_records.csv",
+        QUARANTINE_DIR / "quarantined_records.c    sv",
         index=False
     )
 
