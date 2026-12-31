@@ -136,7 +136,8 @@ if not filtered.empty:
         filtered.index,
         format_func=lambda x: (
             f"{filtered.loc[x, 'order_id']} — "
-            f"{filtered.loc[x, 'exception_type']}"
+            f"{filtered.loc[x, 'exception_type']} — "
+            f"{filtered.loc[x, 'description']}"
         )
     )
 
