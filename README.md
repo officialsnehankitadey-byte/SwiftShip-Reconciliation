@@ -117,11 +117,13 @@ The current synthetic dataset produces:
 | Metric | Result |
 |---|---:|
 | ERP Orders | 60 |
-| Valid Tracking Events | 226 |
+| Valid Tracking Events | 223 |
 | Invoices | 61 |
 | Quarantined Records | 1 |
 | Detected Exceptions | 74 |
 | Financial Exposure | $4,894.71 |
+
+The sample financial exposure is calculated from the generated test data and illustrative business-rule assumptions. It is not a verified real-world loss or guaranteed monthly saving.
 
 The sample financial exposure is calculated from the generated test data and illustrative business-rule assumptions. It is not a verified real-world loss or guaranteed monthly saving.
 

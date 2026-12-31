@@ -30,44 +30,63 @@ BlueDart currently has the highest identified financial exposure.
 
 ## 3. Root Cause Diagnosis
 
-### 1. BlueDart — ORD004: Overdue shipment
-ERP records show that ORD004, an Enterprise shipment handled by BlueDart, had a promised delivery date of 24 December 2026. Its latest tracking event (EVT0044) was recorded on 30 December 2026 at 00:00 with the status "In Transit". No Delivered event was found in the supplied tracking records.
+The following three cases are ranked by their identified financial exposure.
 
-This indicates that the shipment remained overdue without confirmed delivery. Under the illustrative Enterprise SLA penalty assumption of $100, this represents $100 in potential SLA exposure.
-Invoice INV004 also confirms that the invoiced amount ($82.30) matches the contracted amount ($82.30), so no billing overcharge was identified for this order.
+### 1. FedEx — ORD060: Cancelled shipment billed
 
-### 2. DHL — ORD005: Late delivery and billing overcharge
-ORD005, an Enterprise shipment handled by DHL, had a promised delivery date of 28 December 2026. Tracking event EVT0054 confirms delivery on 30 December 2026 at 00:00, two calendar days late.
+**Financial exposure: $231.32**
 
-The invoice INV005 also shows a billing discrepancy:
-- Contracted amount: $101.59
-- Invoiced amount: $176.59
+ERP records identify ORD060 as a cancelled shipment handled by FedEx. However, invoice INV060, dated 30 December 2026, shows an invoiced amount of $231.32.
+
+- Contracted amount recorded: $156.32
+- Amount invoiced: $231.32
 - Difference: $75.00
 
-This indicates both a delivery SLA breach and a potential billing overcharge. The combined identified exposure for this shipment is $175.00 under the illustrative SLA penalty assumption.
+The carrier has billed for an order marked as cancelled in the ERP. The reconciliation pipeline flags the full invoice amount of $231.32 for review because the shipment was cancelled.
 
-### 3. FedEx — ORD008: Overdue shipment
-ORD008, an Enterprise shipment handled by FedEx, had a promised delivery date of 26 December 2026. Its latest tracking event (EVT0084) was recorded on 30 December 2026 at 00:00 with the status "In Transit". No Delivered event was found in the supplied tracking records.
+**Recommended action:** Dispute the full invoice with FedEx and request shipment and cancellation evidence before approving payment.
 
-This indicates an overdue shipment without confirmed delivery. Under the illustrative Enterprise SLA penalty assumption of $100, this represents $100 in potential SLA exposure.
-Invoice INV008 confirms that the invoiced amount ($107.02) matches the contracted amount ($107.02), so no billing overcharge was identified for this order.
+### 2. BlueDart — ORD999: Unmatched invoice and tracking records
 
-### Additional finding — Unmatched invoice
-Invoice INV_ORPHAN001 from BlueDart references ORD999, which does not exist in the ERP orders dataset. The invoice amount is $138.39. A tracking event (EVT_ORPHAN001) also references ORD999.
+**Financial exposure: $138.39**
 
-This is an orphan-record issue requiring carrier verification. The $138.39 is treated as unmatched invoice exposure, not a confirmed financial loss.
+BlueDart supplied invoice INV_ORPHAN001 and tracking event EVT_ORPHAN001, both referencing ORD999. However, no matching order exists in the ERP dataset.
 
-### Additional finding — Cancelled shipment billed
+- Invoice date: 30 December 2026
+- Invoice amount: $138.39
+- Tracking timestamp: 25 December 2026, 00:00
+- Tracking status: Out for Delivery
 
-ERP records identify ORD060, handled by FedEx, as a cancelled shipment. However, invoice INV060 shows that the carrier billed $231.32 against this cancelled order.
+Although the invoice's contracted amount field also shows $138.39, it cannot be independently verified against an ERP order because the order reference is missing.
 
-The full invoiced amount of $231.32 is flagged as potential billing exposure and requires verification with FedEx before payment or recovery action.
+**Recommended action:** Request the original order reference and supporting shipment documentation from BlueDart. Keep the $138.39 invoice under review until verified.
 
-### Additional finding — Contradictory tracking status
+### 3. BlueDart — ORD004: Enterprise shipment overdue
 
-For ORD002, handled by BlueDart, tracking event EVT0024 marked the shipment as Delivered on 28 December 2026 at 00:00. However, a later event, EVT_CONFLICT001, recorded the status as In Transit on 28 December 2026 at 01:00.
+**Financial exposure: $100.00**
 
-This contradictory tracking sequence requires carrier verification. It is classified as a data-quality exception with no direct financial impact assigned.
+ORD004 is an Enterprise shipment handled by BlueDart, with a promised delivery date of 24 December 2026.
+
+- Latest tracking event: EVT0044
+- Latest tracking timestamp: 30 December 2026, 00:00
+- Latest tracking status: In Transit
+- Invoice: INV004
+- Contracted amount: $82.30
+- Invoiced amount: $82.30
+
+The latest tracking record shows that the shipment remained in transit after its promised delivery date. No Delivered event was found in the supplied tracking records.
+
+The invoice matches the contracted amount, so no billing overcharge was identified. The $100.00 exposure comes from the illustrative Enterprise SLA penalty assumption.
+
+**Recommended action:** Escalate the shipment with BlueDart, confirm its delivery status and review the applicable Enterprise SLA penalty.
+
+### Financial Assumptions
+
+- The $100 Enterprise SLA penalty is an illustrative assumption because actual carrier penalty contracts were not provided.
+- ORD060's $231.32 is the full cancelled-shipment invoice amount flagged for review.
+- ORD999's $138.39 is an unmatched invoice exposure, not a confirmed financial loss.
+- The combined $469.71 represents the identified exposure of these three highest-ranked cases, not guaranteed recoveries or savings.
+
 
 
 ## 4. Monthly Savings Opportunity
