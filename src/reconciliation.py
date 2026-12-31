@@ -13,6 +13,7 @@ def reconcile_data(orders, tracking, invoices):
     valid_order_ids = set(orders["order_id"])
 
     # Find the latest tracking event for each order
+    tracking = tracking.copy()
     tracking["event_timestamp"] = pd.to_datetime(
         tracking["event_timestamp"]
     )
@@ -23,15 +24,7 @@ def reconcile_data(orders, tracking, invoices):
         .tail(1)
     )
 
-    # Create lookup for latest tracking events
-    tracking_lookup = latest_tracking.set_index("order_id").to_dict(
-        "index"
-    )
-
-    # Create invoice lookup
-    invoice_lookup = invoices.groupby("order_id").first().to_dict(
-        "index"
-    )
+    
 
     # Reconciliation date for our simulation
     today = datetime(2026, 12, 30)
@@ -196,7 +189,7 @@ def reconcile_data(orders, tracking, invoices):
     # Detect contradictory tracking statuses
     active_statuses = ["Picked Up", "In Transit", "Out for Delivery"]
 
-    for order_id, events in tracking.sort_values("event_timestamp").groupby("order_id")    :
+    for order_id, events in tracking.sort_values("event_timestamp").groupby("order_id"):
 
         delivered_events = events[events["status"] == "Delivered"]
 
