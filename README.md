@@ -125,7 +125,6 @@ The current synthetic dataset produces:
 
 The sample financial exposure is calculated from the generated test data and illustrative business-rule assumptions. It is not a verified real-world loss or guaranteed monthly saving.
 
-The sample financial exposure is calculated from the generated test data and illustrative business-rule assumptions. It is not a verified real-world loss or guaranteed monthly saving.
 
 ## Business Value
 
@@ -134,6 +133,12 @@ The platform helps operations teams prioritise shipment exceptions, investigate 
 ## Documentation
 
 See [CUSTOMER_HANDOVER.md](CUSTOMER_HANDOVER.md) for the operational diagnosis, recommendations, implementation roadmap and runbook.
+
+- [Top 3 Root Cause Analysis](reports/root_cause_analysis.md)
+- [Customer Communication Templates](reports/customer_emails.md)
+- [Financial Impact by Carrier](reports/impact_by_carrier.csv)
+- [Financial Impact by Exception Type](reports/impact_by_exception_type.csv)
+- [Top 3 Priority Fixes](reports/top_3_fixes.csv)
 
 ---
 
