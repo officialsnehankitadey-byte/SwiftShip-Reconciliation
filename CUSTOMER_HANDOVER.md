@@ -2,7 +2,7 @@
 
 ## 1. Executive Summary
 
-The reconciliation system analysed 60 ERP orders, 226 valid tracking events and 61 invoices. It identified 74 exceptions with a total financial exposure of **$4,838.39**.
+The reconciliation system analysed 60 ERP orders, 223 valid tracking events and 61 invoices. It identified 74 exceptions with a total financial exposure of **$4,894.71**.
 
 The analysis highlights three major areas requiring operational attention: SLA failures, billing discrepancies and unmatched records.
 
@@ -12,18 +12,18 @@ The analysis highlights three major areas requiring operational attention: SLA f
 
 | Exception type | Exceptions | Financial impact |
 |---|---:|---:|
-| SLA Breach | 45 | $3,800.00 |
-| Billing Overcharge | 12 | $900.00 |
-| Orphan / Conflict | 2 | $138.39 |
+| SLA Breach | 44 | $3,700.00 |
+| Billing Overcharge | 12 | $1,056.32 |
+| Orphan / Conflict | 3 | $138.39 |
 | Stalled Shipment | 15 | $0.00 |
-| **Total** | **74** | **$4,838.39** |
+| **Total** | **74** | **$4,894.71** |
 
 ### Financial exposure by carrier
 
 | Carrier | Financial impact |
 |---|---:|
 | BlueDart | $2,188.39 |
-| FedEx | $1,625.00 |
+| FedEx | $1,681.32 |
 | DHL | $1,025.00 |
 
 BlueDart currently has the highest identified financial exposure.
@@ -57,10 +57,22 @@ Invoice INV_ORPHAN001 from BlueDart references ORD999, which does not exist in t
 
 This is an orphan-record issue requiring carrier verification. The $138.39 is treated as unmatched invoice exposure, not a confirmed financial loss.
 
+### Additional finding — Cancelled shipment billed
+
+ERP records identify ORD060, handled by FedEx, as a cancelled shipment. However, invoice INV060 shows that the carrier billed $231.32 against this cancelled order.
+
+The full invoiced amount of $231.32 is flagged as potential billing exposure and requires verification with FedEx before payment or recovery action.
+
+### Additional finding — Contradictory tracking status
+
+For ORD002, handled by BlueDart, tracking event EVT0024 marked the shipment as Delivered on 28 December 2026 at 00:00. However, a later event, EVT_CONFLICT001, recorded the status as In Transit on 28 December 2026 at 01:00.
+
+This contradictory tracking sequence requires carrier verification. It is classified as a data-quality exception with no direct financial impact assigned.
+
 
 ## 4. Monthly Savings Opportunity
 
-The current simulated dataset identifies $4,838.39 in financial exposure.
+The current simulated dataset identifies **$4,894.71** in financial exposure.
 
 This is a preliminary exposure estimate, not confirmed monthly savings. Actual recoveries and avoided penalties must be validated against historical invoices, carrier contracts and operational records.
 

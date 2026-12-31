@@ -43,7 +43,6 @@ SLA Breach,ORD055,FedEx,Enterprise,100.0,Shipment overdue and not delivered,
 SLA Breach,ORD056,BlueDart,Enterprise,100.0,Shipment overdue and not delivered,
 SLA Breach,ORD057,BlueDart,Standard,50.0,Shipment delivered after promised date,
 SLA Breach,ORD059,BlueDart,Enterprise,100.0,Shipment overdue and not delivered,
-SLA Breach,ORD060,FedEx,Enterprise,100.0,Shipment overdue and not delivered,
 Billing Overcharge,ORD005,DHL,Enterprise,75.0,Carrier charged $176.59 against contracted rate $101.59,INV005
 Billing Overcharge,ORD010,BlueDart,Enterprise,75.0,Carrier charged $165.49 against contracted rate $90.49,INV010
 Billing Overcharge,ORD015,FedEx,Standard,75.0,Carrier charged $138.64 against contracted rate $63.64,INV015
@@ -55,21 +54,22 @@ Billing Overcharge,ORD040,BlueDart,Standard,75.0,Carrier charged $155.64 against
 Billing Overcharge,ORD045,FedEx,Enterprise,75.0,Carrier charged $148.32 against contracted rate $73.32,INV045
 Billing Overcharge,ORD050,FedEx,Enterprise,75.0,Carrier charged $259.85 against contracted rate $184.85,INV050
 Billing Overcharge,ORD055,FedEx,Enterprise,75.0,Carrier charged $255.70 against contracted rate $180.70,INV055
-Billing Overcharge,ORD060,FedEx,Enterprise,75.0,Carrier charged $231.32 against contracted rate $156.32,INV060
-Stalled Shipment,ORD055,FedEx,Enterprise,0.0,No tracking update for 144.0 hours,
-Stalled Shipment,ORD007,BlueDart,Standard,0.0,No tracking update for 144.0 hours,
-Stalled Shipment,ORD035,DHL,Enterprise,0.0,No tracking update for 144.0 hours,
-Stalled Shipment,ORD031,DHL,Enterprise,0.0,No tracking update for 144.0 hours,
-Stalled Shipment,ORD039,FedEx,Enterprise,0.0,No tracking update for 144.0 hours,
-Stalled Shipment,ORD043,FedEx,Enterprise,0.0,No tracking update for 144.0 hours,
+Billing Overcharge,ORD060,FedEx,Enterprise,231.32,Invoice $231.32 issued for a cancelled shipment,INV060
+Stalled Shipment,ORD011,BlueDart,Enterprise,0.0,No tracking update for 144.0 hours,
 Stalled Shipment,ORD023,BlueDart,Enterprise,0.0,No tracking update for 144.0 hours,
-Stalled Shipment,ORD047,FedEx,Standard,0.0,No tracking update for 144.0 hours,
-Stalled Shipment,ORD003,BlueDart,Enterprise,0.0,No tracking update for 144.0 hours,
+Stalled Shipment,ORD007,BlueDart,Standard,0.0,No tracking update for 144.0 hours,
+Stalled Shipment,ORD059,BlueDart,Enterprise,0.0,No tracking update for 144.0 hours,
+Stalled Shipment,ORD031,DHL,Enterprise,0.0,No tracking update for 144.0 hours,
 Stalled Shipment,ORD015,FedEx,Standard,0.0,No tracking update for 144.0 hours,
 Stalled Shipment,ORD027,BlueDart,Enterprise,0.0,No tracking update for 144.0 hours,
+Stalled Shipment,ORD043,FedEx,Enterprise,0.0,No tracking update for 144.0 hours,
 Stalled Shipment,ORD051,DHL,Standard,0.0,No tracking update for 144.0 hours,
-Stalled Shipment,ORD059,BlueDart,Enterprise,0.0,No tracking update for 144.0 hours,
-Stalled Shipment,ORD011,BlueDart,Enterprise,0.0,No tracking update for 144.0 hours,
+Stalled Shipment,ORD003,BlueDart,Enterprise,0.0,No tracking update for 144.0 hours,
+Stalled Shipment,ORD039,FedEx,Enterprise,0.0,No tracking update for 144.0 hours,
 Stalled Shipment,ORD019,DHL,Standard,0.0,No tracking update for 144.0 hours,
+Stalled Shipment,ORD055,FedEx,Enterprise,0.0,No tracking update for 144.0 hours,
+Stalled Shipment,ORD035,DHL,Enterprise,0.0,No tracking update for 144.0 hours,
+Stalled Shipment,ORD047,FedEx,Standard,0.0,No tracking update for 144.0 hours,
+Orphan / Conflict,ORD002,BlueDart,Enterprise,0.0,"Tracking conflict: event EVT0024 marked Delivered, but later event EVT_CONFLICT001 shows In Transit",
 Orphan / Conflict,ORD999,BlueDart,Unknown,0.0,Tracking event EVT_ORPHAN001 has no matching ERP order,
 Orphan / Conflict,ORD999,BlueDart,Unknown,138.39,Invoice INV_ORPHAN001 has no matching ERP order,INV_ORPHAN001

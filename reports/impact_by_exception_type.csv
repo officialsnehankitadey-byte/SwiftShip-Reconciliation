@@ -1,5 +1,5 @@
 exception_type,financial_impact
-SLA Breach,3800.0
-Billing Overcharge,900.0
+SLA Breach,3700.0
+Billing Overcharge,1056.32
 Orphan / Conflict,138.39
 Stalled Shipment,0.0

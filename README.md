@@ -121,7 +121,7 @@ The current synthetic dataset produces:
 | Invoices | 61 |
 | Quarantined Records | 1 |
 | Detected Exceptions | 74 |
-| Financial Exposure | $4,838.39 |
+| Financial Exposure | $4,894.71 |
 
 The sample financial exposure is calculated from the generated test data and illustrative business-rule assumptions. It is not a verified real-world loss or guaranteed monthly saving.
 

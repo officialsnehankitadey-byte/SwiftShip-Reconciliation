@@ -44,6 +44,8 @@ def reconcile_data(orders, tracking, invoices):
     for _, order in orders.iterrows():
 
         order_id = order["order_id"]
+        if order.get("order_status", "Active") == "Cancelled":
+            continue
         promised_date = order["promised_delivery_date"]
 
         events = tracking[
@@ -93,7 +95,8 @@ def reconcile_data(orders, tracking, invoices):
                     "financial_impact": penalty,
                     "description": "Shipment overdue and not delivered"
                 })
-        # 2. BILLING OVERCHARGE DETECTION
+        
+    # 2. BILLING OVERCHARGE DETECTION
 
     for _, invoice in invoices.iterrows():
 
@@ -106,6 +109,21 @@ def reconcile_data(orders, tracking, invoices):
         order = orders[
             orders["order_id"] == order_id
         ].iloc[0]
+
+        if order.get("order_status", "Active") == "Cancelled":
+            exceptions.append({
+                "exception_type": "Billing Overcharge",
+                "order_id": order_id,
+                "invoice_id": invoice["invoice_id"],        
+                "carrier": invoice["carrier"],
+                "customer_tier": order["customer_tier"],
+                "financial_impact": round(float(invoice["invoiced_amount"]), 2),
+                "description": (
+                    f"Invoice ${invoice['invoiced_amount']:.2f} "
+                    "issued for a cancelled shipment"
+                )
+            })
+            continue
 
         contracted_rate = order["contracted_shipping_rate"]
         invoiced_amount = invoice["invoiced_amount"]
@@ -128,9 +146,13 @@ def reconcile_data(orders, tracking, invoices):
                 )
             })
         
-        # 3. STALLED SHIPMENT DETECTION
+    # 3. STALLED SHIPMENT DETECTION
 
     for order_id in valid_order_ids:
+        order = orders[orders["order_id"] == order_id].iloc[0]
+
+        if order.get("order_status", "Active") == "Cancelled":
+            continue
 
         events = tracking[
             tracking["order_id"] == order_id
@@ -169,7 +191,47 @@ def reconcile_data(orders, tracking, invoices):
                 )
             })
 
-        # 4. ORPHAN AND CONFLICT DETECTION
+    # 4. ORPHAN AND CONFLICT DETECTION
+
+    # Detect contradictory tracking statuses
+    active_statuses = ["Picked Up", "In Transit", "Out for Delivery"]
+
+    for order_id, events in tracking.sort_values("event_timestamp").groupby("order_id")    :
+
+        delivered_events = events[events["status"] == "Delivered"]
+
+        if delivered_events.empty:
+            continue
+
+        last_delivered = delivered_events.iloc[-1]
+
+        later_events = events[
+            (events["event_timestamp"] > last_delivered["event_timestamp"])
+            & (events["status"].isin(active_statuses))
+        ]
+
+        if not later_events.empty:
+            conflict = later_events.iloc[0]
+
+            if order_id in valid_order_ids:
+                order = orders[orders["order_id"] == order_id].iloc[0]
+                carrier = order["carrier"]
+                tier = order["customer_tier"]
+            else:
+                carrier = conflict["carrier"]
+                tier = "Unknown"
+
+            exceptions.append({
+                "exception_type": "Orphan / Conflict",
+                "order_id": order_id,
+                "carrier": carrier,
+                "customer_tier": tier,
+                "financial_impact": 0,
+                "description": (
+                    f"Tracking conflict: event {last_delivered['event_id']} marked Delivered, "
+                    f"but later event {conflict['event_id']} shows {conflict['status']}"
+                )
+            })
 
     # Check orphan tracking records
     for _, event in tracking.iterrows():
